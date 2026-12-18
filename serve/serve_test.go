@@ -12,7 +12,7 @@ import (
 	"testing"
 
 	"github.com/hanzoai/crawl"
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 func mount(t *testing.T, o Options) *zip.App {

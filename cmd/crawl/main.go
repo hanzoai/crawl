@@ -13,7 +13,7 @@ import (
 
 	"github.com/hanzoai/crawl"
 	"github.com/hanzoai/crawl/serve"
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 const usage = `usage:

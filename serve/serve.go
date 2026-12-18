@@ -10,10 +10,10 @@ import (
 	"strings"
 
 	"github.com/hanzoai/crawl"
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
-//go:generate go run github.com/zap-proto/zip/cmd/zipdoc
+//go:generate go run zap-proto.io/zip/cmd/zipdoc
 
 // Path is where the API answers.
 const Path = "/v1/crawl"
@@ -109,7 +109,7 @@ func Mount(app *zip.App, o Options) error {
 		return c.Continue()
 	}))
 	h := handler{scope: o.Scope}
-	zip.Post(app, Path, h.read,
+	app.Post(Path, h.read,
 		zip.WithOperationID("read_page"),
 		zip.WithSummary("Fetch one URL and read it back as markdown"),
 		zip.WithStatus(http.StatusOK, http.StatusBadRequest))
